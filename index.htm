@@ -164,15 +164,22 @@
   <button class="settings-btn" onclick="configureSettings()">&#9881;</button>
 
   <script>
-    // Replace with your TLS 1.2 RSA-compatible proxy endpoint
-    var PROXY_URL = "https://your-custom-domain.com/?url=";
-    var WEATHER_API = "https://api.open-meteo.com/v1/forecast?latitude=-37.8136&longitude=144.9631&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Australia%2FMelbourne";
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVhRzh2WYHJTERsqWs36GahyayhnbLXGxDVIz83CsWDcN5CCgwrwUuAbIFer7IMcDpwg/exec";
+    var DEFAULT_ICS_URL = "https://lojgnr2.s.gy/cc";
 
     var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
     function pad(num) {
       return num < 10 ? "0" + num : "" + num;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function updateClock() {
@@ -223,10 +230,11 @@
     }
 
     function loadWeather() {
-      var target = PROXY_URL + encodeURIComponent(WEATHER_API);
+      var target = APPS_SCRIPT_URL + "?type=weather";
       fetchJSON(target, function(err, data) {
         if (err || !data || !data.current) {
-          document.getElementById("weather-desc").innerHTML = "Unavailable (" + err + ")";
+          var msg = (data && data.error) ? data.error : (err || "No data");
+          document.getElementById("weather-desc").innerHTML = "Unavailable (" + escapeHtml(msg) + ")";
           return;
         }
         var temp = Math.round(data.current.temperature_2m);
@@ -250,22 +258,28 @@
       return DAYS[d.getDay()].substring(0, 3) + " " + d.getDate() + " " + MONTHS[d.getMonth()].substring(0, 3) + " &bull; " + h + ":" + mins + " " + ampm;
     }
 
-    function loadCalendar() {
-      var icsUrl = "";
+    function getCalendarUrl() {
+      var saved = "";
       try {
-        icsUrl = localStorage.getItem("ipad_ics_url") || "";
+        saved = localStorage.getItem("ipad_ics_url") || "";
       } catch (e) {}
+      return saved || DEFAULT_ICS_URL;
+    }
 
+    function loadCalendar() {
+      var icsUrl = getCalendarUrl();
       var container = document.getElementById("events");
+
       if (!icsUrl) {
         container.innerHTML = "<li class='status-msg'>Tap the gear icon below to set your Google Calendar .ics URL.</li>";
         return;
       }
 
-      var target = PROXY_URL + encodeURIComponent(icsUrl);
+      var target = APPS_SCRIPT_URL + "?type=calendar&url=" + encodeURIComponent(icsUrl);
       fetchJSON(target, function(err, data) {
         if (err || !data || !data.events) {
-          container.innerHTML = "<li class='status-msg'>Calendar error: " + (err || "No data") + "</li>";
+          var msg = (data && data.error) ? data.error : (err || "No data");
+          container.innerHTML = "<li class='status-msg'>Calendar error: " + escapeHtml(msg) + "</li>";
           return;
         }
 
@@ -279,7 +293,7 @@
           var ev = data.events[i];
           html += "<li class='event-item'>";
           html += "<div class='event-time'>" + formatEventTime(ev.start) + "</div>";
-          html += "<div class='event-title'>" + ev.summary + "</div>";
+          html += "<div class='event-title'>" + escapeHtml(ev.summary) + "</div>";
           html += "</li>";
         }
         container.innerHTML = html;
@@ -287,11 +301,7 @@
     }
 
     function configureSettings() {
-      var current = "";
-      try {
-        current = localStorage.getItem("ipad_ics_url") || "";
-      } catch (e) {}
-
+      var current = getCalendarUrl();
       var input = prompt("Paste your Google Calendar Secret .ics URL:", current);
       if (input !== null) {
         try {
