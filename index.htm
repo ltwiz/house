@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <title>Dashboard</title>
+  <title>iPad Dashboard</title>
   <style>
     * {
       box-sizing: border-box;
@@ -227,32 +227,39 @@
       var xhr = new XMLHttpRequest();
       xhr.open('GET', url, true);
       xhr.onreadystatechange = function() {
-        if (xhr.readyState === 4 && xhr.status === 200) {
-          try {
-            var data = JSON.parse(xhr.responseText);
-            var temp = Math.round(data.current_weather.temperature);
-            var desc = weatherCodeToText(data.current_weather.weathercode);
-            document.getElementById('temp-now').innerHTML = temp + '&deg;';
-            document.getElementById('weather-desc').innerHTML = 'Melbourne<br>' + desc;
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            try {
+              var data = JSON.parse(xhr.responseText);
+              var temp = Math.round(data.current_weather.temperature);
+              var desc = weatherCodeToText(data.current_weather.weathercode);
+              document.getElementById('temp-now').innerHTML = temp + '&deg;';
+              document.getElementById('weather-desc').innerHTML = 'Melbourne<br>' + desc;
 
-            var forecastHtml = '';
-            var dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-            for (var i = 0; i < 4; i++) {
-              var dParts = data.daily.time[i].split('-');
-              var dObj = new Date(parseInt(dParts[0], 10), parseInt(dParts[1], 10) - 1, parseInt(dParts[2], 10));
-              var dayLabel = i === 0 ? 'Today' : dayNames[dObj.getDay()];
-              var maxT = Math.round(data.daily.temperature_2m_max[i]);
-              var minT = Math.round(data.daily.temperature_2m_min[i]);
-              forecastHtml += '<div class="forecast-day">' +
-                '<div class="forecast-day-name">' + dayLabel + '</div>' +
-                '<div class="forecast-temps">' + maxT + '&deg; / ' + minT + '&deg;</div>' +
-                '</div>';
+              var forecastHtml = '';
+              var dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+              for (var i = 0; i < 4; i++) {
+                var dParts = data.daily.time[i].split('-');
+                var dObj = new Date(parseInt(dParts[0], 10), parseInt(dParts[1], 10) - 1, parseInt(dParts[2], 10));
+                var dayLabel = i === 0 ? 'Today' : dayNames[dObj.getDay()];
+                var maxT = Math.round(data.daily.temperature_2m_max[i]);
+                var minT = Math.round(data.daily.temperature_2m_min[i]);
+                forecastHtml += '<div class="forecast-day">' +
+                  '<div class="forecast-day-name">' + dayLabel + '</div>' +
+                  '<div class="forecast-temps">' + maxT + '&deg; / ' + minT + '&deg;</div>' +
+                  '</div>';
+              }
+              document.getElementById('forecast').innerHTML = forecastHtml;
+            } catch (e) {
+              document.getElementById('weather-desc').innerHTML = 'Melbourne<br>Parse Error';
             }
-            document.getElementById('forecast').innerHTML = forecastHtml;
-          } catch (e) {
-            document.getElementById('weather-desc').innerHTML = 'Weather parse error';
+          } else {
+            document.getElementById('weather-desc').innerHTML = 'Melbourne<br>HTTP ' + xhr.status;
           }
         }
+      };
+      xhr.onerror = function() {
+        document.getElementById('weather-desc').innerHTML = 'Melbourne<br>Network/SSL Blocked';
       };
       xhr.send();
     }
@@ -264,7 +271,7 @@
       } catch (e) {}
 
       if (!savedUrl || force) {
-        var input = window.prompt('Paste your Google Calendar "Secret address in iCal format" (.ics URL):', savedUrl || '');
+        var input = window.prompt('Paste your Google Calendar .ics or Short.io URL (include https://):', savedUrl || '');
         if (input && input.indexOf('http') === 0) {
           savedUrl = input.trim();
           try {
@@ -273,9 +280,9 @@
         }
       }
       if (savedUrl) {
-        fetchCalendar(savedUrl);
+        fetchCalendar(savedUrl, 0);
       } else {
-        document.getElementById('events-list').innerHTML = '<div class="status-msg">No calendar linked. Tap "Calendar URL" above to add your .ics link.</div>';
+        document.getElementById('events-list').innerHTML = '<div class="status-msg">No calendar linked. Tap "Calendar URL" above to add your link.</div>';
       }
     }
 
@@ -377,19 +384,29 @@
       container.innerHTML = html;
     }
 
-    function fetchCalendar(icsUrl) {
-      document.getElementById('events-list').innerHTML = '<div class="status-msg">Loading calendar...</div>';
-      var proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(icsUrl);
+    function fetchCalendar(icsUrl, proxyIndex) {
+      var proxies = [
+        'https://corsproxy.io/?' + encodeURIComponent(icsUrl),
+        'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(icsUrl)
+      ];
+      if (proxyIndex >= proxies.length) {
+        document.getElementById('events-list').innerHTML = '<div class="status-msg">Calendar proxy failed. Check Short.io URL or network.</div>';
+        return;
+      }
+      document.getElementById('events-list').innerHTML = '<div class="status-msg">Loading calendar (attempt ' + (proxyIndex + 1) + ')...</div>';
       var xhr = new XMLHttpRequest();
-      xhr.open('GET', proxyUrl, true);
+      xhr.open('GET', proxies[proxyIndex], true);
       xhr.onreadystatechange = function() {
         if (xhr.readyState === 4) {
           if (xhr.status === 200 && xhr.responseText.indexOf('BEGIN:VCALENDAR') !== -1) {
             parseIcsData(xhr.responseText);
           } else {
-            document.getElementById('events-list').innerHTML = '<div class="status-msg">Could not load calendar. Check your .ics link or SSL certificates.</div>';
+            fetchCalendar(icsUrl, proxyIndex + 1);
           }
         }
+      };
+      xhr.onerror = function() {
+        fetchCalendar(icsUrl, proxyIndex + 1);
       };
       xhr.send();
     }
@@ -406,7 +423,7 @@
       try {
         saved = localStorage.getItem('gcal_ics_url');
       } catch (e) {}
-      if (saved) fetchCalendar(saved);
+      if (saved) fetchCalendar(saved, 0);
     }, 15 * 60 * 1000);
   </script>
 </body>
