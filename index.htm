@@ -120,7 +120,7 @@
       border-top: 1px solid #21262d;
     }
     .tomorrow-box {
-      width: 44%;
+      width: 40%;
       padding-right: 10px;
       border-right: 1px solid #21262d;
     }
@@ -149,12 +149,14 @@
       margin-top: 2px;
     }
     .rain-box {
-      width: 56%;
+      width: 60%;
       padding-left: 12px;
     }
     .rain-list {
       list-style: none;
       margin-top: 6px;
+      max-height: 135px;
+      overflow-y: auto;
     }
     .rain-item {
       display: -webkit-flex;
@@ -312,7 +314,7 @@
     // Night blackout window (24-hour clock)
     var BLACKOUT_START_HOUR = 1; // 11:00 PM
     var BLACKOUT_START_MIN = 0;
-    var BLACKOUT_END_HOUR = 5;    // 6:30 AM
+    var BLACKOUT_END_HOUR = 6;    // 6:30 AM
     var BLACKOUT_END_MIN = 30;
 
     var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -450,7 +452,6 @@
     }
 
     function formatShortHour(isoStr) {
-      // Open-Meteo local time format: "YYYY-MM-DDTHH:MM"
       var parts = String(isoStr).split("T");
       if (parts.length < 2) return isoStr;
       var hm = parts[1].split(":");
@@ -489,7 +490,8 @@
         var pNum = typeof prob === "number" ? prob : 0;
         var aNum = typeof amt === "number" ? amt : 0;
 
-        if (pNum >= 20 || aNum > 0) {
+        // Show every hour with any rain chance (> 0%) or rainfall (> 0 mm)
+        if (pNum > 0 || aNum > 0) {
           wetHours.push({
             label: formatShortHour(hourly.time[j]),
             prob: Math.round(pNum),
@@ -504,16 +506,12 @@
       }
 
       var html = "";
-      var maxRows = Math.min(wetHours.length, 5);
-      for (var k = 0; k < maxRows; k++) {
+      for (var k = 0; k < wetHours.length; k++) {
         var w = wetHours[k];
         html += "<li class='rain-item'>" +
           "<span>" + escapeHtml(w.label) + " &bull; " + w.prob + "%</span>" +
           "<span class='rain-amt'>" + w.amt + " mm</span>" +
           "</li>";
-      }
-      if (wetHours.length > maxRows) {
-        html += "<li class='status-msg'>+" + (wetHours.length - maxRows) + " more hrs</li>";
       }
       listEl.innerHTML = html;
     }
