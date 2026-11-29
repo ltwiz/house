@@ -131,14 +131,48 @@
       font-size: 22px;
       padding: 8px;
     }
+    .blackout-screen {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      z-index: 9999;
+    }
+    @-webkit-keyframes subtle-rainbow {
+      0%   { color: #f0f6fc; }
+      16%  { color: #ffb3ba; }
+      33%  { color: #ffdfba; }
+      50%  { color: #baffc9; }
+      66%  { color: #bae1ff; }
+      83%  { color: #e0bbff; }
+      100% { color: #f0f6fc; }
+    }
+    @keyframes subtle-rainbow {
+      0%   { color: #f0f6fc; }
+      16%  { color: #ffb3ba; }
+      33%  { color: #ffdfba; }
+      50%  { color: #baffc9; }
+      66%  { color: #bae1ff; }
+      83%  { color: #e0bbff; }
+      100% { color: #f0f6fc; }
+    }
+    .rainbow-shift {
+      -webkit-animation: subtle-rainbow 120s linear infinite;
+      animation: subtle-rainbow 120s linear infinite;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div id="blackout" class="blackout-screen" onclick="peekDashboard()"></div>
+
+  <div class="container" id="main-container">
     <div class="left-col">
       <div>
         <div>
-          <span id="clock" class="clock-time">--:--</span><span id="seconds" class="clock-seconds">--</span>
+          <span id="clock" class="clock-time rainbow-shift">--:--</span><span id="seconds" class="clock-seconds">--</span>
         </div>
         <div id="date" class="clock-date">Loading date...</div>
       </div>
@@ -146,7 +180,7 @@
       <div class="weather-box">
         <div class="section-title">Melbourne Weather</div>
         <div class="weather-main">
-          <span id="temp" class="weather-temp">--&deg;</span>
+          <span id="temp" class="weather-temp rainbow-shift">--&deg;</span>
           <span id="weather-desc" class="weather-desc">Loading...</span>
         </div>
         <div id="weather-sub" class="weather-sub">--</div>
@@ -163,12 +197,21 @@
 
   <button class="settings-btn" onclick="configureSettings()">&#9881;</button>
 
- <script>
+  <script>
     var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVhRzh2WYHJTERsqWs36GahyayhnbLXGxDVIz83CsWDcN5CCgwrwUuAbIFer7IMcDpwg/exec";
+
+    // Night blackout window (24-hour clock)
+    var BLACKOUT_START_HOUR = 23; // 11:00 PM
+    var BLACKOUT_START_MIN = 0;
+    var BLACKOUT_END_HOUR = 6;    // 6:30 AM
+    var BLACKOUT_END_MIN = 30;
 
     var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     var jsonpCounter = 0;
+    var isBlackoutActive = false;
+    var peekUntil = 0;
+    var shiftToggle = false;
 
     function pad(num) {
       return num < 10 ? "0" + num : "" + num;
@@ -182,8 +225,45 @@
         .replace(/"/g, "&quot;");
     }
 
+    function isWithinBlackoutHours(now) {
+      var mins = now.getHours() * 60 + now.getMinutes();
+      var startMins = BLACKOUT_START_HOUR * 60 + BLACKOUT_START_MIN;
+      var endMins = BLACKOUT_END_HOUR * 60 + BLACKOUT_END_MIN;
+
+      if (startMins < endMins) {
+        return mins >= startMins && mins < endMins;
+      }
+      return mins >= startMins || mins < endMins;
+    }
+
+    function updateBlackoutState(now) {
+      var overlay = document.getElementById("blackout");
+      var shouldBeBlack = isWithinBlackoutHours(now) && (now.getTime() > peekUntil);
+
+      if (shouldBeBlack && !isBlackoutActive) {
+        isBlackoutActive = true;
+        overlay.style.display = "block";
+        document.body.style.backgroundColor = "#000000";
+      } else if (!shouldBeBlack && isBlackoutActive) {
+        isBlackoutActive = false;
+        overlay.style.display = "none";
+        document.body.style.backgroundColor = "#0d1117";
+        if (!isWithinBlackoutHours(now)) {
+          loadWeather();
+          loadCalendar();
+        }
+      }
+    }
+
+    function peekDashboard() {
+      peekUntil = new Date().getTime() + 15000;
+      updateBlackoutState(new Date());
+    }
+
     function updateClock() {
       var now = new Date();
+      updateBlackoutState(now);
+
       var hours = now.getHours();
       var minutes = pad(now.getMinutes());
       var seconds = pad(now.getSeconds());
@@ -251,6 +331,7 @@
     }
 
     function loadWeather() {
+      if (isBlackoutActive) return;
       var target = APPS_SCRIPT_URL + "?type=weather";
       fetchJSONP(target, function(err, data) {
         if (err || !data || !data.current) {
@@ -284,6 +365,7 @@
     }
 
     function loadCalendar() {
+      if (isBlackoutActive) return;
       var container = document.getElementById("events");
       var target = APPS_SCRIPT_URL + "?type=calendar";
 
@@ -304,7 +386,7 @@
           var ev = data.events[i];
           html += "<li class='event-item'>";
           html += "<div class='event-time'>" + formatEventTime(ev.start, ev.allDay) + "</div>";
-          html += "<div class='event-title'>" + escapeHtml(ev.summary) + "</div>";
+          html += "<div class='event-title rainbow-shift'>" + escapeHtml(ev.summary) + "</div>";
           html += "</li>";
         }
         container.innerHTML = html;
@@ -315,6 +397,14 @@
       loadWeather();
       loadCalendar();
     }
+
+    // Subtle pixel shift every 5 minutes
+    setInterval(function() {
+      shiftToggle = !shiftToggle;
+      var el = document.getElementById("main-container");
+      el.style.paddingLeft = shiftToggle ? "31px" : "28px";
+      el.style.paddingTop = shiftToggle ? "30px" : "28px";
+    }, 300000);
 
     // Initialize
     updateClock();
