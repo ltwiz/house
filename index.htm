@@ -407,17 +407,18 @@
     var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVhRzh2WYHJTERsqWs36GahyayhnbLXGxDVIz83CsWDcN5CCgwrwUuAbIFer7IMcDpwg/exec";
 
     // Night blackout window (24-hour clock)
-    var BLACKOUT_START_HOUR = 23; // 11:00 PM
+    var BLACKOUT_START_HOUR = 1;  // 1:00 AM
     var BLACKOUT_START_MIN = 0;
     var BLACKOUT_END_HOUR = 6;    // 6:30 AM
     var BLACKOUT_END_MIN = 30;
+    var PEEK_DURATION_MS = 120000; // 120 seconds
 
     var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     var SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     var jsonpCounter = 0;
     var isBlackoutActive = false;
-    var peekUntil = 0;
+    var peekUntil = new Date().getTime() + PEEK_DURATION_MS; // Stay awake for 120s on initial load/reload
     var shiftToggle = false;
 
     function pad(num) {
@@ -455,15 +456,13 @@
         isBlackoutActive = false;
         overlay.style.display = "none";
         document.body.style.backgroundColor = "#0b1320";
-        if (!isWithinBlackoutHours(now)) {
-          loadWeather();
-          loadCalendar();
-        }
+        loadWeather();
+        loadCalendar();
       }
     }
 
     function peekDashboard() {
-      peekUntil = new Date().getTime() + 15000;
+      peekUntil = new Date().getTime() + PEEK_DURATION_MS;
       updateBlackoutState(new Date());
     }
 
