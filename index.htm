@@ -48,6 +48,24 @@
       83%  { color: #a38ab8; }
       100% { color: #8b9bb4; }
     }
+    @-webkit-keyframes subtle-rainbow-rain {
+      0%   { color: #5ac8fa; }
+      16%  { color: #91b8ff; }
+      33%  { color: #7ce8ff; }
+      50%  { color: #72f2c8; }
+      66%  { color: #5ac8fa; }
+      83%  { color: #b39dff; }
+      100% { color: #5ac8fa; }
+    }
+    @keyframes subtle-rainbow-rain {
+      0%   { color: #5ac8fa; }
+      16%  { color: #91b8ff; }
+      33%  { color: #7ce8ff; }
+      50%  { color: #72f2c8; }
+      66%  { color: #5ac8fa; }
+      83%  { color: #b39dff; }
+      100% { color: #5ac8fa; }
+    }
     .rainbow-shift {
       -webkit-animation: subtle-rainbow 120s linear infinite;
       animation: subtle-rainbow 120s linear infinite;
@@ -55,6 +73,10 @@
     .rainbow-dim {
       -webkit-animation: subtle-rainbow-dim 120s linear infinite;
       animation: subtle-rainbow-dim 120s linear infinite;
+    }
+    .rainbow-rain {
+      -webkit-animation: subtle-rainbow-rain 120s linear infinite;
+      animation: subtle-rainbow-rain 120s linear infinite;
     }
 
     html, body {
@@ -74,7 +96,7 @@
       flex-direction: row;
       width: 100%;
       height: 100%;
-      padding: 20px 24px;
+      padding: 14px 18px;
     }
     .left-col {
       display: -webkit-flex;
@@ -83,8 +105,8 @@
       flex-direction: column;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      width: 54%;
-      padding-right: 20px;
+      width: 58%;
+      padding-right: 16px;
       border-right: 1px solid rgba(255, 255, 255, 0.12);
     }
     .right-col {
@@ -92,9 +114,11 @@
       display: flex;
       -webkit-flex-direction: column;
       flex-direction: column;
-      width: 46%;
-      padding-left: 20px;
+      width: 42%;
+      padding-left: 16px;
     }
+
+    /* Prominent Clock & Date Header */
     .clock-header {
       display: -webkit-flex;
       display: flex;
@@ -102,24 +126,24 @@
       justify-content: space-between;
       -webkit-align-items: baseline;
       align-items: baseline;
-      margin-bottom: 10px;
+      margin-bottom: 4px;
     }
     .clock-time {
-      font-size: 64px;
+      font-size: 62px;
       font-weight: 200;
       letter-spacing: -2px;
       line-height: 1;
     }
     .clock-seconds {
-      font-size: 24px;
+      font-size: 23px;
+      font-weight: 400;
       margin-left: 5px;
     }
     .clock-date {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 400;
     }
 
-    /* Apple iOS Weather Stack */
     .ios-weather-stack {
       display: -webkit-flex;
       display: flex;
@@ -130,23 +154,38 @@
       -webkit-justify-content: space-between;
       justify-content: space-between;
     }
-    .ios-hero {
-      text-align: center;
-      padding: 4px 0 8px 0;
+
+    /* Prominent Weather Hero Row */
+    .ios-hero-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      align-items: center;
+      padding: 2px 6px 4px 6px;
+    }
+    .ios-hero-left {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: baseline;
+      align-items: baseline;
     }
     .ios-city {
       font-size: 26px;
       font-weight: 400;
-      letter-spacing: 0.2px;
+      margin-right: 12px;
     }
     .ios-hero-temp {
-      font-size: 74px;
+      font-size: 62px;
       font-weight: 200;
-      line-height: 1.02;
-      margin: 2px 0;
+      line-height: 1;
+    }
+    .ios-hero-right {
+      text-align: right;
     }
     .ios-hero-cond {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 500;
     }
     .ios-hero-hl {
@@ -159,17 +198,17 @@
       background-color: rgba(28, 43, 68, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
-      padding: 10px 14px;
-      margin-top: 10px;
+      padding: 7px 11px;
+      margin-top: 5px;
     }
     .ios-card-header {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      padding-bottom: 7px;
+      padding-bottom: 4px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: 8px;
+      margin-bottom: 4px;
       display: -webkit-flex;
       display: flex;
       -webkit-justify-content: space-between;
@@ -177,55 +216,65 @@
       -webkit-align-items: center;
       align-items: center;
     }
+    .ios-header-right {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+    }
     .ios-rain-summary {
       text-transform: none;
       letter-spacing: 0;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
     }
-
-    /* Horizontal Hourly Strip */
-    .ios-hourly-scroll {
-      display: -webkit-flex;
-      display: flex;
-      -webkit-flex-direction: row;
-      flex-direction: row;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+    .ios-updated-tag {
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 10px;
+      margin-left: 8px;
     }
-    .ios-hour-col {
+
+    /* Stacked Large Fixed Day (6AM–6PM) & Night (6PM–6AM) Analog Clocks */
+    .dials-stacked {
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
       flex-direction: column;
       -webkit-align-items: center;
       align-items: center;
-      min-width: 56px;
-      padding: 2px 4px;
-      -webkit-flex-shrink: 0;
-      flex-shrink: 0;
+      -webkit-justify-content: center;
+      justify-content: center;
     }
-    .ios-hour-label {
-      font-size: 13px;
-      font-weight: 600;
+    .dial-unit {
+      width: 100%;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      padding: 2px 0;
     }
-    .ios-hour-icon {
-      width: 26px;
-      height: 26px;
-      margin: 5px 0 2px 0;
-    }
-    .ios-hour-rain {
-      font-size: 11px;
-      font-weight: 600;
-      color: #5ac8fa;
-      min-height: 26px;
-      line-height: 1.15;
-      text-align: center;
-    }
-    .ios-hour-temp {
-      font-size: 16px;
-      font-weight: 500;
+    .dial-unit + .dial-unit {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       margin-top: 2px;
+      padding-top: 4px;
+    }
+    .dial-unit svg {
+      width: 390px;
+      height: 390px;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .svg-wave-primary {
+      fill: currentColor;
+    }
+    .svg-wave-dim {
+      fill: currentColor;
+    }
+    .svg-wave-rain {
+      fill: currentColor;
     }
 
     /* Multi-Day Forecast Rows */
@@ -234,43 +283,50 @@
       display: flex;
       -webkit-align-items: center;
       align-items: center;
-      padding: 6px 0;
+      padding: 3px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .ios-daily-row:last-child {
       border-bottom: none;
-      padding-bottom: 2px;
+      padding-bottom: 0;
     }
     .ios-day-name {
-      width: 84px;
-      font-size: 16px;
+      width: 72px;
+      font-size: 13px;
       font-weight: 500;
     }
-    .ios-day-icon-col {
-      width: 54px;
+    .ios-day-cond-col {
+      width: 112px;
       display: -webkit-flex;
       display: flex;
-      -webkit-flex-direction: column;
-      flex-direction: column;
       -webkit-align-items: center;
       align-items: center;
     }
     .ios-day-icon {
-      width: 24px;
-      height: 24px;
+      width: 18px;
+      height: 18px;
+      margin-right: 5px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+    .ios-day-cond-text {
+      font-size: 11.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .ios-day-prob {
-      font-size: 11px;
+      width: 32px;
+      font-size: 10.5px;
       font-weight: 600;
-      color: #5ac8fa;
-      line-height: 1;
-      margin-top: 2px;
+      text-align: right;
+      margin-right: 4px;
     }
     .ios-day-low {
-      width: 34px;
+      width: 28px;
       text-align: right;
-      font-size: 15px;
-      margin-right: 8px;
+      font-size: 13px;
+      margin-right: 6px;
     }
     .ios-bar-track {
       -webkit-flex: 1;
@@ -286,39 +342,38 @@
       top: 0;
       height: 100%;
       border-radius: 3px;
-      background: -webkit-linear-gradient(left, #5ac8fa, #ffcc00, #ff9500);
-      background: linear-gradient(to right, #5ac8fa, #ffcc00, #ff9500);
+      background: -webkit-linear-gradient(left, #a8d8ff, #d4ffde, #ffe8cc, #ffd1d6);
+      background: linear-gradient(to right, #a8d8ff, #d4ffde, #ffe8cc, #ffd1d6);
     }
     .ios-day-high {
-      width: 34px;
+      width: 28px;
       text-align: right;
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 500;
-      margin-left: 8px;
+      margin-left: 6px;
     }
 
     /* Right Column Schedule */
     .section-title {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 1.2px;
     }
     .event-list {
       list-style: none;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .event-item {
       background-color: rgba(28, 43, 68, 0.72);
       border-left: 4px solid #5ac8fa;
       border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      padding: 11px 14px;
+      margin-bottom: 9px;
     }
     .event-time {
       font-size: 13px;
-      color: #5ac8fa;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .event-title {
       font-size: 18px;
@@ -327,10 +382,34 @@
     .status-msg {
       font-size: 14px;
     }
-    .settings-btn {
+
+    /* Bottom Controls: Simulated Rain Toggle + Settings */
+    .bottom-controls {
       position: fixed;
       bottom: 8px;
       right: 12px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      z-index: 50;
+    }
+    .sim-rain-btn {
+      background: rgba(28, 43, 68, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      margin-right: 6px;
+      opacity: 0.65;
+    }
+    .sim-rain-btn.sim-active {
+      opacity: 1;
+      border-color: #5ac8fa;
+      background: rgba(20, 62, 96, 0.85);
+    }
+    .settings-btn {
       background: transparent;
       border: none;
       opacity: 0.45;
@@ -362,22 +441,34 @@
       </div>
 
       <div class="ios-weather-stack">
-        <!-- Hero Top Section -->
-        <div class="ios-hero">
-          <div class="ios-city rainbow-shift">Melbourne</div>
-          <div id="temp" class="ios-hero-temp rainbow-shift">--&deg;</div>
-          <div id="weather-desc" class="ios-hero-cond rainbow-dim">Loading...</div>
-          <div id="weather-sub" class="ios-hero-hl rainbow-shift">H:--&deg; &nbsp;L:--&deg;</div>
+        <!-- Prominent Hero Top Row -->
+        <div class="ios-hero-row">
+          <div class="ios-hero-left">
+            <span class="ios-city rainbow-shift">Naarm</span>
+            <span id="temp" class="ios-hero-temp rainbow-shift">--&deg;</span>
+          </div>
+          <div class="ios-hero-right">
+            <div id="weather-desc" class="ios-hero-cond rainbow-dim">Loading...</div>
+            <div id="weather-sub" class="ios-hero-hl rainbow-shift">H:--&deg; &nbsp;L:--&deg;</div>
+          </div>
         </div>
 
-        <!-- Hourly Forecast Strip -->
+        <!-- Stacked Fixed Day (6AM–6PM) & Night (6PM–6AM) Analog Clocks -->
         <div class="ios-card">
           <div class="ios-card-header rainbow-dim">
-            <span>Hourly Forecast (Next 24h)</span>
-            <span id="weather-updated" class="ios-rain-summary">--</span>
+            <span>Hourly Analog Clocks (6AM–6PM &amp; 6PM–6AM)</span>
+            <div class="ios-header-right">
+              <span id="rain-summary" class="ios-rain-summary rainbow-rain">--</span>
+              <span id="weather-updated" class="ios-updated-tag rainbow-dim">--</span>
+            </div>
           </div>
-          <div id="hourly-strip" class="ios-hourly-scroll">
-            <div class="status-msg rainbow-dim">Loading hourly forecast...</div>
+          <div class="dials-stacked">
+            <div id="dial-day" class="dial-unit">
+              <div class="status-msg rainbow-dim">Loading Day clock...</div>
+            </div>
+            <div id="dial-night" class="dial-unit">
+              <div class="status-msg rainbow-dim">Loading Night clock...</div>
+            </div>
           </div>
         </div>
 
@@ -401,7 +492,10 @@
     </div>
   </div>
 
-  <button class="settings-btn rainbow-dim" onclick="configureSettings()">&#9881;</button>
+  <div class="bottom-controls">
+    <button id="sim-rain-btn" class="sim-rain-btn rainbow-rain" onclick="toggleSimulatedRain()">Sim Rain: OFF</button>
+    <button class="settings-btn rainbow-dim" onclick="configureSettings()">&#9881;</button>
+  </div>
 
   <script>
     var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVhRzh2WYHJTERsqWs36GahyayhnbLXGxDVIz83CsWDcN5CCgwrwUuAbIFer7IMcDpwg/exec";
@@ -418,8 +512,12 @@
     var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     var jsonpCounter = 0;
     var isBlackoutActive = false;
-    var peekUntil = new Date().getTime() + PEEK_DURATION_MS; // Stay awake for 120s on initial load/reload
+    var peekUntil = new Date().getTime() + PEEK_DURATION_MS;
     var shiftToggle = false;
+    var lastWeatherData = null;
+    var lastWeatherUpdatedText = "--";
+    var simRainEnabled = false;
+    var lastRenderedMinute = -1;
 
     function pad(num) {
       return num < 10 ? "0" + num : "" + num;
@@ -480,6 +578,14 @@
       document.getElementById("clock").innerHTML = displayHours + ":" + minutes;
       document.getElementById("seconds").innerHTML = seconds + " " + ampm;
       document.getElementById("date").innerHTML = SHORT_DAYS[now.getDay()] + ", " + now.getDate() + " " + MONTHS[now.getMonth()];
+
+      // Keep the clock hand and active hour slice moving smoothly every minute
+      if (now.getMinutes() !== lastRenderedMinute) {
+        lastRenderedMinute = now.getMinutes();
+        if (lastWeatherData || simRainEnabled) {
+          renderWeatherFromCache();
+        }
+      }
     }
 
     function getWeatherDescription(code) {
@@ -492,6 +598,57 @@
       if (code <= 77) return "Snow";
       if (code <= 82) return "Showers";
       return "Thunderstorm";
+    }
+
+    function renderMiniWeatherGlyph(code, isDay, x, y, s) {
+      var night = (isDay === 0);
+      var kind = "cloud";
+      if (code === 0) kind = "sun";
+      else if (code <= 2) kind = "partly";
+      else if (code === 3) kind = "cloud";
+      else if (code <= 48) kind = "fog";
+      else if (code <= 82) kind = "rain";
+      else kind = "storm";
+
+      var tx = (x - 24 * s).toFixed(1);
+      var ty = (y - 24 * s).toFixed(1);
+      var inner = "";
+
+      if (kind === "sun") {
+        if (night) {
+          inner = '<path d="M31 12a13 13 0 1 0 5 24 11 11 0 1 1-5-24z" fill="#f5d76e"/>';
+        } else {
+          inner = '<circle cx="24" cy="24" r="10" fill="#ffcc00"/>' +
+            '<g stroke="#ffcc00" stroke-width="2.5" stroke-linecap="round">' +
+            '<line x1="24" y1="4" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="44"/>' +
+            '<line x1="4" y1="24" x2="10" y2="24"/><line x1="38" y1="24" x2="44" y2="24"/>' +
+            '<line x1="10" y1="10" x2="14" y2="14"/><line x1="34" y1="34" x2="38" y2="38"/>' +
+            '<line x1="38" y1="10" x2="34" y2="14"/><line x1="14" y1="34" x2="10" y2="38"/>' +
+            '</g>';
+        }
+      } else if (kind === "partly") {
+        var orb = night
+          ? '<path d="M21 10a8 8 0 1 0 3 15 7 7 0 1 1-3-15z" fill="#f5d76e"/>'
+          : '<circle cx="17" cy="17" r="7" fill="#ffcc00"/>';
+        inner = orb + '<path d="M16 36h18a7 7 0 0 0 0-14 9 9 0 0 0-17-2.5A6.5 6.5 0 0 0 16 36z" fill="#ffffff"/>';
+      } else if (kind === "fog") {
+        inner = '<path d="M14 25h20a6 6 0 0 0 0-12 8 8 0 0 0-15-2A5.5 5.5 0 0 0 14 25z" fill="#cbd5e1"/>' +
+          '<g stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round">' +
+          '<line x1="10" y1="31" x2="38" y2="31"/><line x1="13" y1="37" x2="35" y2="37"/>' +
+          '</g>';
+      } else if (kind === "rain") {
+        inner = '<path d="M14 24h20a6 6 0 0 0 0-12 8 8 0 0 0-15-2A5.5 5.5 0 0 0 14 24z" fill="#e2e8f0"/>' +
+          '<g stroke="#5ac8fa" stroke-width="2.5" stroke-linecap="round">' +
+          '<line x1="17" y1="29" x2="15" y2="37"/><line x1="25" y1="29" x2="23" y2="37"/><line x1="33" y1="29" x2="31" y2="37"/>' +
+          '</g>';
+      } else if (kind === "storm") {
+        inner = '<path d="M14 23h20a6 6 0 0 0 0-12 8 8 0 0 0-15-2A5.5 5.5 0 0 0 14 23z" fill="#cbd5e1"/>' +
+          '<polygon points="24,25 19,34 24,34 22,42 30,32 25,32" fill="#ffcc00"/>';
+      } else {
+        inner = '<path d="M14 33h20a6.5 6.5 0 0 0 0-13 8.5 8.5 0 0 0-16-2.5A6 6 0 0 0 14 33z" fill="#e2e8f0"/>';
+      }
+
+      return '<g transform="translate(' + tx + ',' + ty + ') scale(' + s + ')">' + inner + '</g>';
     }
 
     function getWeatherIconSVG(code, isDay) {
@@ -570,16 +727,122 @@
       return h12 + ampm;
     }
 
-    function renderHourlyStrip(hourly) {
-      var stripEl = document.getElementById("hourly-strip");
-      var updatedEl = document.getElementById("weather-updated");
-      if (!hourly || !hourly.time || !hourly.temperature_2m) {
-        stripEl.innerHTML = "<div class='status-msg rainbow-dim'>Hourly data unavailable</div>";
-        return;
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      var rad = ((angleDeg - 90) * Math.PI) / 180.0;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
+      };
+    }
+
+    // Build an SVG annular wedge path centered at (cx, cy) between startDeg and endDeg
+    function buildAnnularWedgePath(cx, cy, rInner, rOuter, startDeg, endDeg) {
+      var p1 = polarToCartesian(cx, cy, rOuter, startDeg);
+      var p2 = polarToCartesian(cx, cy, rOuter, endDeg);
+      var p3 = polarToCartesian(cx, cy, rInner, endDeg);
+      var p4 = polarToCartesian(cx, cy, rInner, startDeg);
+      return "M " + p1.x.toFixed(1) + " " + p1.y.toFixed(1) +
+        " A " + rOuter + " " + rOuter + " 0 0 1 " + p2.x.toFixed(1) + " " + p2.y.toFixed(1) +
+        " L " + p3.x.toFixed(1) + " " + p3.y.toFixed(1) +
+        " A " + rInner + " " + rInner + " 0 0 0 " + p4.x.toFixed(1) + " " + p4.y.toFixed(1) +
+        " Z";
+    }
+
+    // Build an SVG arc path along radius r from startDeg to endDeg (clockwise)
+    function buildArcPath(cx, cy, r, startDeg, endDeg) {
+      var p1 = polarToCartesian(cx, cy, r, startDeg);
+      var p2 = polarToCartesian(cx, cy, r, endDeg);
+      var sweep = ((endDeg - startDeg + 360) % 360) > 180 ? 1 : 0;
+      return "M " + p1.x.toFixed(1) + " " + p1.y.toFixed(1) +
+        " A " + r + " " + r + " 0 " + sweep + " 1 " + p2.x.toFixed(1) + " " + p2.y.toFixed(1);
+    }
+
+    function buildSimulatedWeatherPayload(baseData) {
+      var now = new Date();
+      var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+      var times = [];
+      var temps = [];
+      var codes = [];
+      var probs = [];
+      var amts = [];
+      var days = [];
+
+      var simProbs = [78, 65, 42, 15, 0, 55, 84, 60, 20, 0, 0, 10, 35, 70, 50, 15, 0, 0, 25, 62, 40, 10, 0, 0];
+      var simAmts  = [0.0, 1.4, 0.6, 0.0, 0.0, 1.8, 3.2, 0.9, 0.0, 0.0, 0.0, 0.0, 0.4, 2.1, 0.8, 0.0, 0.0, 0.0, 0.2, 1.5, 0.5, 0.0, 0.0, 0.0];
+      var simCodes = [61, 61, 80, 2, 1, 63, 65, 80, 3, 1, 0, 1, 80, 63, 61, 2, 1, 0, 80, 61, 80, 2, 1, 0];
+
+      for (var i = 0; i < 48; i++) {
+        var dt = new Date(todayStart.getTime() + i * 3600000);
+        var key = dt.getFullYear() + "-" + pad(dt.getMonth() + 1) + "-" + pad(dt.getDate()) + "T" + pad(dt.getHours()) + ":00";
+        var hr = dt.getHours();
+        var baseT = 13 + Math.sin((hr - 9) / 3.8) * 4;
+        times.push(key);
+        temps.push(Math.round(baseT * 10) / 10);
+        codes.push(simCodes[hr]);
+        probs.push(simProbs[hr]);
+        amts.push(simAmts[hr]);
+        days.push((hr >= 6 && hr < 18) ? 1 : 0);
       }
 
+      var dailyTimes = [];
+      var dailyMax = [16, 15, 18, 17, 20];
+      var dailyMin = [11, 10, 11, 12, 13];
+      var dailyCodes = [61, 80, 2, 63, 1];
+      var dailyProbs = [85, 70, 25, 90, 15];
+
+      for (var d = 0; d < 5; d++) {
+        var dDt = new Date(now.getTime() + d * 86400000);
+        dailyTimes.push(dDt.getFullYear() + "-" + pad(dDt.getMonth() + 1) + "-" + pad(dDt.getDate()));
+      }
+
+      return {
+        current: {
+          temperature_2m: (baseData && baseData.current && typeof baseData.current.temperature_2m === "number") ? baseData.current.temperature_2m : 13,
+          weather_code: 61,
+          is_day: (now.getHours() >= 6 && now.getHours() < 18) ? 1 : 0
+        },
+        hourly: {
+          time: times,
+          temperature_2m: temps,
+          weather_code: codes,
+          precipitation_probability: probs,
+          precipitation: amts,
+          is_day: days
+        },
+        daily: {
+          time: dailyTimes,
+          temperature_2m_max: dailyMax,
+          temperature_2m_min: dailyMin,
+          weather_code: dailyCodes,
+          precipitation_probability_max: dailyProbs
+        }
+      };
+    }
+
+    function getActiveWeatherData() {
+      if (simRainEnabled) {
+        return buildSimulatedWeatherPayload(lastWeatherData);
+      }
+      return lastWeatherData;
+    }
+
+    function toggleSimulatedRain() {
+      simRainEnabled = !simRainEnabled;
+      var btn = document.getElementById("sim-rain-btn");
+      btn.innerHTML = simRainEnabled ? "Sim Rain: ON" : "Sim Rain: OFF";
+      if (simRainEnabled) {
+        btn.className = "sim-rain-btn rainbow-rain sim-active";
+      } else {
+        btn.className = "sim-rain-btn rainbow-rain";
+      }
+      renderWeatherFromCache();
+    }
+
+    // Map the next 24 upcoming hours onto fixed 12-hour Day (6AM..5PM) and Night (6PM..5AM) clock slots
+    function buildFixedHalfDaySlots(hourly, isNightBlock) {
       var now = new Date();
-      var currentHourKey = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + "T" + pad(now.getHours()) + ":00";
+      var todayStr = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+      var currentHourKey = todayStr + "T" + pad(now.getHours()) + ":00";
       var startIdx = 0;
 
       for (var i = 0; i < hourly.time.length; i++) {
@@ -589,45 +852,301 @@
         }
       }
 
-      var endIdx = Math.min(startIdx + 24, hourly.time.length);
-      var html = "";
-      var wetSummary = [];
+      var slots = new Array(12);
+      var wetList = [];
+      var todayCount = 0;
+      var tomorrowCount = 0;
 
+      var endIdx = Math.min(startIdx + 24, hourly.time.length);
       for (var j = startIdx; j < endIdx; j++) {
-        var shortTime = formatShortHour(hourly.time[j]);
-        var label = (j === startIdx) ? "Now" : shortTime;
-        var hTemp = Math.round(hourly.temperature_2m[j]);
-        var hCode = hourly.weather_code ? hourly.weather_code[j] : 0;
-        var hDay = hourly.is_day ? hourly.is_day[j] : 1;
+        var iso = String(hourly.time[j]);
+        var tParts = iso.split("T");
+        if (tParts.length < 2) continue;
+        var datePart = tParts[0];
+        var h24 = parseInt(tParts[1].split(":")[0], 10);
+        if (isNaN(h24)) continue;
+
+        // Day block: 6..17 (6AM–6PM); Night block: 18..23 and 0..5 (6PM–6AM)
+        var belongsToNight = (h24 >= 18 || h24 < 6);
+        if (belongsToNight !== isNightBlock) continue;
+
+        // Analog clock position: 6AM/6PM sits at 6 o'clock (slotIdx 6 -> 180°), 12PM/12AM at 12 o'clock (slotIdx 0 -> 0°),
+        // 9AM/9PM at 9 o'clock (slotIdx 9 -> 270°), 3PM/3AM at 3 o'clock (slotIdx 3 -> 90°)
+        var slotIdx = h24 % 12;
+        if (slots[slotIdx]) continue; // Nearest upcoming occurrence only
+
+        var isTomorrow = (datePart > todayStr);
+        if (isTomorrow) tomorrowCount++;
+        else todayCount++;
+
         var prob = (hourly.precipitation_probability && typeof hourly.precipitation_probability[j] === "number")
           ? Math.round(hourly.precipitation_probability[j]) : 0;
         var amt = (hourly.precipitation && typeof hourly.precipitation[j] === "number")
           ? hourly.precipitation[j] : 0;
 
-        var rainHtml = "";
+        var item = {
+          h24: h24,
+          slotIdx: slotIdx,
+          shortTime: formatShortHour(iso),
+          temp: Math.round(hourly.temperature_2m[j]),
+          code: hourly.weather_code ? hourly.weather_code[j] : 0,
+          isDay: hourly.is_day ? hourly.is_day[j] : (isNightBlock ? 0 : 1),
+          prob: prob,
+          amt: amt,
+          isTomorrow: isTomorrow,
+          isCurrentHour: (j === startIdx)
+        };
+        slots[slotIdx] = item;
         if (prob > 0 || amt > 0) {
-          rainHtml = prob + "%<br>" + amt.toFixed(1) + "mm";
-          wetSummary.push(shortTime + " (" + prob + "%, " + amt.toFixed(1) + "mm)");
+          wetList.push(item);
         }
-
-        html += "<div class='ios-hour-col'>" +
-          "<div class='ios-hour-label rainbow-shift'>" + escapeHtml(label) + "</div>" +
-          "<div class='ios-hour-icon'>" + getWeatherIconSVG(hCode, hDay) + "</div>" +
-          "<div class='ios-hour-rain'>" + rainHtml + "</div>" +
-          "<div class='ios-hour-temp rainbow-shift'>" + hTemp + "&deg;</div>" +
-          "</div>";
       }
 
-      stripEl.innerHTML = html;
+      return {
+        slots: slots,
+        wetList: wetList,
+        todayCount: todayCount,
+        tomorrowCount: tomorrowCount
+      };
+    }
+
+    // Render fixed 12-hour Day (6AM–6PM, Dayglow) or Night (6PM–6AM, Moonglow) analog clock
+    function renderFixedHalfDayClock(containerId, hourly, isNightBlock) {
+      var el = document.getElementById(containerId);
+      var cx = 200, cy = 200;
+      var rOuterHour = 183;
+      var rRing = 156;
+      var rDayArc = 160;
+      var rTickOuter = 153;
+      var rTickInner = 142;
+      var rIcon = 121;
+      var rTemp = 96;
+      var rRainBadge = 74;
+      var rCenterHub = 52;
+
+      var now = new Date();
+      var currentH24 = now.getHours();
+      var currentMin = now.getMinutes();
+      var isCurrentlyNight = (currentH24 >= 18 || currentH24 < 6);
+      var isClockActive = isNightBlock ? isCurrentlyNight : !isCurrentlyNight;
+      var activeSlotIdx = currentH24 % 12;
+      // Exact analog hour hand angle: at 12:00 -> 0° (top), at 6:00 -> 180° (bottom), at 12:55 -> 27.5° inside [0°..30°]
+      var handAngle = (activeSlotIdx + currentMin / 60.0) * 30;
+
+      var mapped = buildFixedHalfDaySlots(hourly, isNightBlock);
+      var slots = mapped.slots;
+      var wetList = mapped.wetList;
+      var todayCount = mapped.todayCount;
+      var tomorrowCount = mapped.tomorrowCount;
+
+      var gradId = isNightBlock ? "moonglow-grad" : "dayglow-grad";
+      var filterId = isNightBlock ? "moonglow-blur" : "dayglow-blur";
+
+      // Day (6AM–6PM) uses warm golden-amber Dayglow; Night (6PM–6AM) uses cool ice-blue Moonglow
+      var glowRimColor = isNightBlock ? "#7ce8ff" : "#ffd479";
+      var glowEdgeStroke = isNightBlock ? "rgba(124, 232, 255, 0.72)" : "rgba(255, 212, 121, 0.72)";
+      var bezelActiveStroke = isNightBlock ? "rgba(124, 232, 255, 0.45)" : "rgba(255, 212, 121, 0.45)";
+      var handFill = isNightBlock ? "rgba(145, 228, 255, 0.36)" : "rgba(255, 224, 150, 0.36)";
+      var handStroke = isNightBlock ? "#91e4ff" : "#ffe096";
+
+      var svg = '<svg viewBox="0 0 400 400">';
+      svg += '<defs>';
+      if (isNightBlock) {
+        svg += '<radialGradient id="' + gradId + '" cx="50%" cy="50%" r="50%">' +
+          '<stop offset="28%" stop-color="#38bdf8" stop-opacity="0.06"/>' +
+          '<stop offset="68%" stop-color="#7ce8ff" stop-opacity="0.26"/>' +
+          '<stop offset="100%" stop-color="#e0f7ff" stop-opacity="0.52"/>' +
+          '</radialGradient>';
+      } else {
+        svg += '<radialGradient id="' + gradId + '" cx="50%" cy="50%" r="50%">' +
+          '<stop offset="28%" stop-color="#ffb347" stop-opacity="0.06"/>' +
+          '<stop offset="68%" stop-color="#ffd479" stop-opacity="0.26"/>' +
+          '<stop offset="100%" stop-color="#fff2cc" stop-opacity="0.54"/>' +
+          '</radialGradient>';
+      }
+      svg += '<filter id="' + filterId + '" x="-20%" y="-20%" width="140%" height="140%">' +
+        '<feGaussianBlur stdDeviation="3.5" result="blur"/>' +
+        '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+        '</filter>';
+      svg += '</defs>';
+
+      // Base dial face
+      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rRing + '" fill="rgba(11,19,32,0.58)" stroke="' + (isClockActive ? bezelActiveStroke : "rgba(255,255,255,0.16)") + '" stroke-width="' + (isClockActive ? "1.8" : "1.2") + '"/>';
+
+      // Subtle sector dividers & Tomorrow shading
+      for (var dIdx = 0; dIdx < 12; dIdx++) {
+        var sStart = dIdx * 30;
+        var sEnd = (dIdx + 1) * 30;
+        var slItem = slots[dIdx];
+        if (slItem && slItem.isTomorrow) {
+          var tmrwWedge = buildAnnularWedgePath(cx, cy, rCenterHub + 1, rRing - 1, sStart, sEnd);
+          svg += '<path d="' + tmrwWedge + '" fill="rgba(255, 255, 255, 0.035)"/>';
+        }
+        var divP1 = polarToCartesian(cx, cy, rCenterHub + 2, sStart);
+        var divP2 = polarToCartesian(cx, cy, rRing - 2, sStart);
+        svg += '<line x1="' + divP1.x.toFixed(1) + '" y1="' + divP1.y.toFixed(1) + '" x2="' + divP2.x.toFixed(1) + '" y2="' + divP2.y.toFixed(1) + '" stroke="rgba(255,255,255,0.07)" stroke-width="0.9"/>';
+      }
+
+      // Outer rim arc highlighting Today (solid) vs Tomorrow (dashed/dim)
+      for (var arcIdx = 0; arcIdx < 12; arcIdx++) {
+        var arcItem = slots[arcIdx];
+        if (!arcItem) continue;
+        var aStart = arcIdx * 30 + 1.5;
+        var aEnd = (arcIdx + 1) * 30 - 1.5;
+        var arcD = buildArcPath(cx, cy, rDayArc, aStart, aEnd);
+        if (arcItem.isTomorrow) {
+          svg += '<path d="' + arcD + '" fill="none" stroke="rgba(168, 216, 255, 0.28)" stroke-width="2" stroke-dasharray="3,3"/>';
+        } else {
+          var todayArcStroke = isNightBlock ? "rgba(124, 232, 255, 0.45)" : "rgba(255, 212, 121, 0.45)";
+          svg += '<path d="' + arcD + '" fill="none" stroke="' + todayArcStroke + '" stroke-width="2.2"/>';
+        }
+      }
+
+      // Moonglow / Dayglow active 1-hour sector wedge: spans [activeSlotIdx * 30°, (activeSlotIdx + 1) * 30°]
+      if (isClockActive) {
+        var sliceStart = activeSlotIdx * 30;
+        var sliceEnd = (activeSlotIdx + 1) * 30;
+        var wedgePath = buildAnnularWedgePath(cx, cy, rCenterHub + 1, rRing - 1, sliceStart, sliceEnd);
+        svg += '<path d="' + wedgePath + '" fill="url(#' + gradId + ')" stroke="' + glowEdgeStroke + '" stroke-width="1.3" filter="url(#' + filterId + ')"/>';
+
+        var activeRimArc = buildArcPath(cx, cy, rRing, sliceStart, sliceEnd);
+        svg += '<path d="' + activeRimArc + '" fill="none" stroke="' + glowRimColor + '" stroke-width="3" stroke-linecap="round" filter="url(#' + filterId + ')"/>';
+      }
+
+      // 60 minute ticks around watch rim
+      for (var t = 0; t < 60; t++) {
+        var a = t * 6;
+        var p1 = polarToCartesian(cx, cy, rTickOuter, a);
+        var innerR = (t % 5 === 0) ? rTickInner - 4 : rTickInner + 3;
+        var p2 = polarToCartesian(cx, cy, innerR, a);
+        svg += '<line x1="' + p1.x.toFixed(1) + '" y1="' + p1.y.toFixed(1) + '" x2="' + p2.x.toFixed(1) + '" y2="' + p2.y.toFixed(1) + '" stroke="rgba(255,255,255,0.3)" stroke-width="' + (t % 5 === 0 ? "1.8" : "0.85") + '"/>';
+      }
+
+      // Translucent pill-shaped clock hand pointing inside the active wedge
+      if (isClockActive) {
+        var handLen = rIcon + 8;
+        var handBase = rCenterHub - 6;
+        svg += '<g transform="rotate(' + handAngle.toFixed(1) + ' ' + cx + ' ' + cy + ')" filter="url(#' + filterId + ')">' +
+          '<rect x="' + (cx - 4.5) + '" y="' + (cy - handLen) + '" width="9" height="' + (handLen - handBase) + '" rx="4.5" fill="' + handFill + '" stroke="' + handStroke + '" stroke-width="1.4"/>' +
+          '</g>';
+      }
+
+      // Fixed analog clock positions:
+      // Day clock (6AM–6PM): 6AM at bottom (6 o'clock), 9AM left (9), 12PM top (12), 3PM right (3)
+      // Night clock (6PM–6AM): 6PM at bottom (6 o'clock), 9PM left (9), 12AM top (12), 3AM right (3)
+      for (var sIdx = 0; sIdx < 12; sIdx++) {
+        var tickAngle = sIdx * 30;
+        var sectorMidAngle = sIdx * 30 + 15;
+
+        var hp = polarToCartesian(cx, cy, rOuterHour, tickAngle);
+        var ip = polarToCartesian(cx, cy, rIcon, sectorMidAngle);
+        var tp = polarToCartesian(cx, cy, rTemp, sectorMidAngle);
+        var bp = polarToCartesian(cx, cy, rRainBadge, sectorMidAngle);
+
+        var hourNum = (sIdx === 0) ? 12 : sIdx;
+        var hourSuffix;
+        if (isNightBlock) {
+          // 6..11 are PM (6PM..11PM), 0..5 are AM (12AM..5AM)
+          hourSuffix = (sIdx >= 6) ? "PM" : "AM";
+        } else {
+          // 6..11 are AM (6AM..11AM), 0..5 are PM (12PM..5PM)
+          hourSuffix = (sIdx >= 6) ? "AM" : "PM";
+        }
+        var fixedLabel = hourNum + hourSuffix;
+
+        var item = slots[sIdx];
+        var isCurrentSlice = (isClockActive && sIdx === activeSlotIdx);
+        var hasRain = item ? (item.prob > 0 || item.amt > 0) : false;
+        var isTmrw = item ? item.isTomorrow : false;
+
+        var hourCls = isCurrentSlice ? "rainbow-rain svg-wave-rain" : (isTmrw ? "rainbow-dim svg-wave-dim" : (isClockActive ? "rainbow-shift svg-wave-primary" : "rainbow-dim svg-wave-dim"));
+        var hourWeight = (isCurrentSlice || sIdx % 3 === 0) ? "700" : "600";
+        svg += '<text x="' + hp.x.toFixed(1) + '" y="' + hp.y.toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="' + hourWeight + '" class="' + hourCls + '">' + escapeHtml(fixedLabel) + '</text>';
+
+        if (item) {
+          svg += renderMiniWeatherGlyph(item.code, item.isDay, ip.x, ip.y, 0.40);
+
+          var tempCls = (isCurrentSlice || hasRain) ? "rainbow-rain svg-wave-rain" : (isTmrw ? "rainbow-dim svg-wave-dim" : "rainbow-shift svg-wave-primary");
+          svg += '<text x="' + tp.x.toFixed(1) + '" y="' + tp.y.toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" class="' + tempCls + '">' + item.temp + '&deg;</text>';
+
+          if (hasRain) {
+            var rp = polarToCartesian(cx, cy, rRing, sectorMidAngle);
+            svg += '<circle cx="' + rp.x.toFixed(1) + '" cy="' + rp.y.toFixed(1) + '" r="4" fill="#5ac8fa"/>';
+            svg += '<text x="' + bp.x.toFixed(1) + '" y="' + bp.y.toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="600" class="rainbow-rain svg-wave-rain">' + item.prob + '%</text>';
+          }
+        }
+      }
+
+      // Inner hub background & Day/Night + Today/Tomorrow badge
+      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rCenterHub + '" fill="rgba(11,19,32,0.9)" stroke="' + (isClockActive ? bezelActiveStroke : "rgba(255,255,255,0.16)") + '" stroke-width="1.4"/>';
+
+      var dayBadge = "Today";
+      if (todayCount === 0 && tomorrowCount > 0) {
+        dayBadge = "Tomorrow";
+      } else if (todayCount > 0 && tomorrowCount > 0) {
+        dayBadge = "Today → Tmrw";
+      }
+
+      var shortPeriod = isNightBlock ? "Night" : "Day";
+      if (wetList.length > 0) {
+        var firstW = wetList[0];
+        svg += '<text x="' + cx + '" y="' + (cy - 19) + '" text-anchor="middle" font-size="12" font-weight="700" class="rainbow-rain svg-wave-rain">' + escapeHtml(firstW.shortTime) + ' &bull; ' + firstW.prob + '%</text>';
+        svg += '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-size="11.5" font-weight="600" class="rainbow-rain svg-wave-rain">' + firstW.amt.toFixed(1) + ' mm</text>';
+        svg += '<text x="' + cx + '" y="' + (cy + 15) + '" text-anchor="middle" font-size="9.5" font-weight="600" class="' + (isClockActive ? "rainbow-shift svg-wave-primary" : "rainbow-dim svg-wave-dim") + '">' + shortPeriod + ' &bull; ' + escapeHtml(dayBadge) + '</text>';
+      } else {
+        svg += '<text x="' + cx + '" y="' + (cy - 7) + '" text-anchor="middle" font-size="13" font-weight="600" class="' + (isClockActive ? "rainbow-shift svg-wave-primary" : "rainbow-dim svg-wave-dim") + '">Dry ' + shortPeriod + '</text>';
+        svg += '<text x="' + cx + '" y="' + (cy + 12) + '" text-anchor="middle" font-size="9.5" font-weight="600" class="rainbow-dim svg-wave-dim">' + escapeHtml(dayBadge) + '</text>';
+      }
+
+      svg += '</svg>';
+      el.innerHTML = svg;
+    }
+
+    function renderHourlyDials(hourly) {
+      var dayEl = document.getElementById("dial-day");
+      var nightEl = document.getElementById("dial-night");
+      var rainEl = document.getElementById("rain-summary");
+      var updatedEl = document.getElementById("weather-updated");
+
+      if (!hourly || !hourly.time || !hourly.temperature_2m) {
+        dayEl.innerHTML = "<div class='status-msg rainbow-dim'>Unavailable</div>";
+        nightEl.innerHTML = "<div class='status-msg rainbow-dim'>Unavailable</div>";
+        return;
+      }
+
+      renderFixedHalfDayClock("dial-day", hourly, false);
+      renderFixedHalfDayClock("dial-night", hourly, true);
+
+      // Compute 24-hour header rain summary
+      var now = new Date();
+      var currentHourKey = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + "T" + pad(now.getHours()) + ":00";
+      var startIdx = 0;
+      for (var i = 0; i < hourly.time.length; i++) {
+        if (hourly.time[i] >= currentHourKey) {
+          startIdx = i;
+          break;
+        }
+      }
+      var endIdx = Math.min(startIdx + 24, hourly.time.length);
+      var wetSummary = [];
+      for (var j = startIdx; j < endIdx; j++) {
+        var prob = (hourly.precipitation_probability && typeof hourly.precipitation_probability[j] === "number")
+          ? Math.round(hourly.precipitation_probability[j]) : 0;
+        var amt = (hourly.precipitation && typeof hourly.precipitation[j] === "number")
+          ? hourly.precipitation[j] : 0;
+        if (prob > 0 || amt > 0) {
+          wetSummary.push(formatShortHour(hourly.time[j]) + " (" + prob + "%, " + amt.toFixed(1) + "mm)");
+        }
+      }
 
       if (wetSummary.length === 0) {
-        updatedEl.innerHTML = "Dry next 24h";
-        updatedEl.style.color = "";
+        rainEl.innerHTML = "Dry next 24h";
       } else {
-        updatedEl.innerHTML = "Rain: " + escapeHtml(wetSummary.slice(0, 3).join(", ")) +
-          (wetSummary.length > 3 ? " +" + (wetSummary.length - 3) + " more" : "");
-        updatedEl.style.color = "#5ac8fa";
+        var prefix = simRainEnabled ? "Sim Rain: " : "Rain: ";
+        rainEl.innerHTML = prefix + escapeHtml(wetSummary.slice(0, 2).join(", ")) +
+          (wetSummary.length > 2 ? " +" + (wetSummary.length - 2) + " more" : "");
       }
+      updatedEl.innerHTML = "&bull; " + escapeHtml(lastWeatherUpdatedText);
     }
 
     function renderDailyRows(daily) {
@@ -659,23 +1178,25 @@
         }
 
         var dCode = daily.weather_code ? daily.weather_code[j] : 0;
+        var dCond = getWeatherDescription(dCode);
         var dProb = (daily.precipitation_probability_max && typeof daily.precipitation_probability_max[j] === "number")
           ? Math.round(daily.precipitation_probability_max[j]) : 0;
         var lowVal = daily.temperature_2m_min[j];
         var highVal = daily.temperature_2m_max[j];
 
-        var leftPct = Math.max(0, Math.round(((lowVal - weekMin) / span) * 100));
-        var widthPct = Math.max(8, Math.round(((highVal - lowVal) / span) * 100));
-        if (leftPct + widthPct > 100) widthPct = 100 - leftPct;
+        var leftPct = Math.max(0, Math.min(82, Math.round(((lowVal - weekMin) / span) * 100)));
+        var rawWidth = Math.round(((highVal - lowVal) / span) * 100);
+        var widthPct = Math.max(10, Math.min(100 - leftPct, rawWidth));
 
-        var probHtml = dProb >= 20 ? "<div class='ios-day-prob'>" + dProb + "%</div>" : "";
+        var probText = dProb >= 20 ? (dProb + "%") : "";
 
         html += "<div class='ios-daily-row'>" +
           "<div class='ios-day-name rainbow-shift'>" + escapeHtml(dayLabel) + "</div>" +
-          "<div class='ios-day-icon-col'>" +
+          "<div class='ios-day-cond-col'>" +
             "<div class='ios-day-icon'>" + getWeatherIconSVG(dCode, 1) + "</div>" +
-            probHtml +
+            "<span class='ios-day-cond-text rainbow-dim'>" + escapeHtml(dCond) + "</span>" +
           "</div>" +
+          "<div class='ios-day-prob rainbow-rain'>" + probText + "</div>" +
           "<div class='ios-day-low rainbow-dim'>" + Math.round(lowVal) + "&deg;</div>" +
           "<div class='ios-bar-track'>" +
             "<div class='ios-bar-fill' style='left:" + leftPct + "%;width:" + widthPct + "%;'></div>" +
@@ -685,6 +1206,24 @@
       }
 
       listEl.innerHTML = html;
+    }
+
+    function renderWeatherFromCache() {
+      var data = getActiveWeatherData();
+      if (!data || !data.current) return;
+
+      var code = data.current.weather_code;
+      var temp = Math.round(data.current.temperature_2m);
+      var maxToday = data.daily && data.daily.temperature_2m_max ? Math.round(data.daily.temperature_2m_max[0]) : "--";
+      var minToday = data.daily && data.daily.temperature_2m_min ? Math.round(data.daily.temperature_2m_min[0]) : "--";
+      var desc = getWeatherDescription(code) + (simRainEnabled ? " (Sim Rain)" : "");
+
+      document.getElementById("temp").innerHTML = temp + "&deg;";
+      document.getElementById("weather-desc").innerHTML = escapeHtml(desc);
+      document.getElementById("weather-sub").innerHTML = "H:" + maxToday + "&deg; &nbsp;L:" + minToday + "&deg;";
+
+      renderHourlyDials(data.hourly);
+      renderDailyRows(data.daily);
     }
 
     function fetchJSONP(url, callback) {
@@ -736,28 +1275,22 @@
       var target = APPS_SCRIPT_URL + "?type=weather";
       fetchJSONP(target, function(err, data) {
         if (err || !data || !data.current) {
+          if (simRainEnabled) {
+            renderWeatherFromCache();
+            return;
+          }
           var msg = (data && data.error) ? data.error : (err || "No data");
           document.getElementById("weather-desc").innerHTML = "Unavailable (" + escapeHtml(msg) + ")";
           return;
         }
 
-        var code = data.current.weather_code;
-        var temp = Math.round(data.current.temperature_2m);
-        var maxToday = data.daily && data.daily.temperature_2m_max ? Math.round(data.daily.temperature_2m_max[0]) : "--";
-        var minToday = data.daily && data.daily.temperature_2m_min ? Math.round(data.daily.temperature_2m_min[0]) : "--";
-        var desc = getWeatherDescription(code);
-
-        document.getElementById("temp").innerHTML = temp + "&deg;";
-        document.getElementById("weather-desc").innerHTML = escapeHtml(desc);
-        document.getElementById("weather-sub").innerHTML = "H:" + maxToday + "&deg; &nbsp;L:" + minToday + "&deg;";
-
         var now = new Date();
         var h = now.getHours() % 12 || 12;
         var ampm = now.getHours() >= 12 ? "PM" : "AM";
-        document.getElementById("weather-updated").innerHTML = h + ":" + pad(now.getMinutes()) + " " + ampm;
+        lastWeatherUpdatedText = h + ":" + pad(now.getMinutes()) + " " + ampm;
 
-        renderHourlyStrip(data.hourly);
-        renderDailyRows(data.daily);
+        lastWeatherData = data;
+        renderWeatherFromCache();
       });
     }
 
@@ -796,7 +1329,7 @@
         for (var i = 0; i < data.events.length; i++) {
           var ev = data.events[i];
           html += "<li class='event-item'>";
-          html += "<div class='event-time rainbow-dim'>" + formatEventTime(ev.start, ev.allDay) + "</div>";
+          html += "<div class='event-time rainbow-rain'>" + formatEventTime(ev.start, ev.allDay) + "</div>";
           html += "<div class='event-title rainbow-shift'>" + escapeHtml(ev.summary) + "</div>";
           html += "</li>";
         }
@@ -813,8 +1346,8 @@
     setInterval(function() {
       shiftToggle = !shiftToggle;
       var el = document.getElementById("main-container");
-      el.style.paddingLeft = shiftToggle ? "27px" : "24px";
-      el.style.paddingTop = shiftToggle ? "22px" : "20px";
+      el.style.paddingLeft = shiftToggle ? "21px" : "18px";
+      el.style.paddingTop = shiftToggle ? "16px" : "14px";
     }, 300000);
 
     // Initialize
