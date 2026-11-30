@@ -563,12 +563,64 @@
       return h12 + ampm;
     }
 
-    function renderHourlyStrip(hourly) {
+function renderHourlyStrip(hourly) {
       var stripEl = document.getElementById("hourly-strip");
+      var updatedEl = document.getElementById("weather-updated");
       if (!hourly || !hourly.time || !hourly.temperature_2m) {
         stripEl.innerHTML = "<div class='status-msg rainbow-dim'>Hourly data unavailable</div>";
         return;
       }
+
+      var now = new Date();
+      var currentHourKey = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + "T" + pad(now.getHours()) + ":00";
+      var startIdx = 0;
+
+      for (var i = 0; i < hourly.time.length; i++) {
+        if (hourly.time[i] >= currentHourKey) {
+          startIdx = i;
+          break;
+        }
+      }
+
+      var endIdx = Math.min(startIdx + 24, hourly.time.length);
+      var html = "";
+      var wetSummary = [];
+
+      for (var j = startIdx; j < endIdx; j++) {
+        var shortTime = formatShortHour(hourly.time[j]);
+        var label = (j === startIdx) ? "Now" : shortTime;
+        var hTemp = Math.round(hourly.temperature_2m[j]);
+        var hCode = hourly.weather_code ? hourly.weather_code[j] : 0;
+        var hDay = hourly.is_day ? hourly.is_day[j] : 1;
+        var prob = (hourly.precipitation_probability && typeof hourly.precipitation_probability[j] === "number")
+          ? Math.round(hourly.precipitation_probability[j]) : 0;
+        var amt = (hourly.precipitation && typeof hourly.precipitation[j] === "number")
+          ? hourly.precipitation[j] : 0;
+
+        var rainHtml = "";
+        if (prob > 0 || amt > 0) {
+          rainHtml = prob + "%<br>" + amt.toFixed(1) + "mm";
+          wetSummary.push(shortTime + " (" + prob + "%, " + amt.toFixed(1) + "mm)");
+        }
+
+        html += "<div class='ios-hour-col'>" +
+          "<div class='ios-hour-label rainbow-shift'>" + escapeHtml(label) + "</div>" +
+          "<div class='ios-hour-icon'>" + getWeatherIconSVG(hCode, hDay) + "</div>" +
+          "<div class='ios-hour-rain'>" + rainHtml + "</div>" +
+          "<div class='ios-hour-temp rainbow-shift'>" + hTemp + "&deg;</div>" +
+          "</div>";
+      }
+
+      stripEl.innerHTML = html;
+
+      if (wetSummary.length === 0) {
+        updatedEl.innerHTML = "Dry next 24h";
+      } else {
+        updatedEl.innerHTML = "Rain: " + escapeHtml(wetSummary.slice(0, 3).join(", ")) +
+          (wetSummary.length > 3 ? " +" + (wetSummary.length - 3) + " more" : "");
+        updatedEl.style.color = "#5ac8fa";
+      }
+    }
 
       var now = new Date();
       var currentHourKey = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + "T" + pad(now.getHours()) + ":00";
