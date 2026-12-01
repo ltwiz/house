@@ -342,7 +342,7 @@
     }
     .band-unit svg {
       width: 100%;
-      height: 102px;
+      height: 118px;
       display: block;
       overflow: visible;
     }
@@ -632,16 +632,13 @@
         </div>
         <div class="bands-stack">
           <div id="band-commute" class="band-unit">
-            <div class="status-msg rainbow-dim">Loading Getting to work...</div>
+            <div class="status-msg rainbow-dim">Loading Morning...</div>
           </div>
           <div id="band-lunch" class="band-unit">
             <div class="status-msg rainbow-dim">Loading Lunch...</div>
           </div>
           <div id="band-evening" class="band-unit">
-            <div class="status-msg rainbow-dim">Loading Evening plans...</div>
-          </div>
-          <div id="band-sleep" class="band-unit">
-            <div class="status-msg rainbow-dim">Loading Sleep...</div>
+            <div class="status-msg rainbow-dim">Loading Evening...</div>
           </div>
         </div>
       </div>
@@ -782,6 +779,18 @@
       if (code <= 77) return "Snow Flurries";
       if (code <= 82) return "Passing Showers";
       return "Thunderstorms";
+    }
+
+    function getShortWeatherDescription(code) {
+      if (code === 0) return "Clear";
+      if (code <= 2) return "Partly Cloudy";
+      if (code === 3) return "Overcast";
+      if (code <= 48) return "Fog";
+      if (code <= 57) return "Drizzle";
+      if (code <= 67) return "Rain";
+      if (code <= 77) return "Snow";
+      if (code <= 82) return "Showers";
+      return "Thunderstorm";
     }
 
     function getRaindropSVG() {
@@ -1263,7 +1272,7 @@
       var el = document.getElementById(containerId);
       var spanMins = endMins - startMins;
       var W = 600;
-      var H = 102;
+      var H = 118;
       var padL = 22;
       var padR = 22;
       var trackX = padL;
@@ -1271,7 +1280,7 @@
       var headerY = 14;
       var hourLabelY = 28;
       var trackY = 34;
-      var trackH = 64;
+      var trackH = 78;
 
       var now = new Date();
       var nowH24 = now.getHours();
@@ -1389,10 +1398,10 @@
         });
       }
 
-      var fixedGlyphY = trackY + 13;
-      var fixedTempY = trackY + 32;
-      var fixedProbY = trackY + 47;
-      var fixedMmY = trackY + 58;
+      var fixedGlyphY = trackY + 17;
+      var fixedTempY = trackY + 40;
+      var fixedProbY = trackY + 57;
+      var fixedMmY = trackY + 70;
 
       for (var sIdx = 0; sIdx < segments.length; sIdx++) {
         var seg = segments[sIdx];
@@ -1472,18 +1481,16 @@
     }
 
     function renderHourlyDials(hourly) {
-      var commuteEl = document.getElementById("band-commute");
+      var morningEl = document.getElementById("band-commute");
       var lunchEl = document.getElementById("band-lunch");
       var eveningEl = document.getElementById("band-evening");
-      var sleepEl = document.getElementById("band-sleep");
       var rainEl = document.getElementById("rain-summary");
       var updatedEl = document.getElementById("weather-updated");
 
       if (!hourly || !hourly.time || !hourly.temperature_2m) {
-        commuteEl.innerHTML = "<div class='status-msg rainbow-dim'>Unavailable</div>";
+        morningEl.innerHTML = "<div class='status-msg rainbow-dim'>Unavailable</div>";
         lunchEl.innerHTML = "<div class='status-msg rainbow-dim'>Unavailable</div>";
         eveningEl.innerHTML = "<div class='status-msg rainbow-dim'>Unavailable</div>";
-        sleepEl.innerHTML = "<div class='status-msg rainbow-dim'>Unavailable</div>";
         return;
       }
 
@@ -1492,10 +1499,10 @@
       var byHour = mapped.byHour;
       var wetList = mapped.wetList;
 
-      renderHourlyWindowBand("band-commute", "Getting to work", 375, 555, [6, 7, 8, 9], byHour, "dayglow", false);
+      // Morning: 6am–12pm (360..720 mins, hourly slots 6, 7, 8, 9, 10, 11)
+      renderHourlyWindowBand("band-commute", "Morning", 360, 720, [6, 7, 8, 9, 10, 11], byHour, "dayglow", false);
       renderHourlyWindowBand("band-lunch", "Lunch", 720, 840, [12, 13], byHour, "dayglow", false);
-      renderHourlyWindowBand("band-evening", "Evening plans", 1020, 1380, [17, 18, 19, 20, 21, 22], byHour, "moonglow", false);
-      renderHourlyWindowBand("band-sleep", "Sleep", 1380, 1920, [23, 0, 1, 2, 3, 4, 5, 6, 7], byHour, "moonglow", true);
+      renderHourlyWindowBand("band-evening", "Evening", 1020, 1380, [17, 18, 19, 20, 21, 22], byHour, "moonglow", false);
 
       if (wetList.length === 0) {
         rainEl.innerHTML = "Dry next 24h";
@@ -1647,7 +1654,7 @@
         }
 
         var dCode = daily.weather_code ? daily.weather_code[j] : 0;
-        var dCond = getWeatherDescription(dCode);
+        var dCond = getShortWeatherDescription(dCode);
         var dProb = (daily.precipitation_probability_max && typeof daily.precipitation_probability_max[j] === "number")
           ? Math.round(daily.precipitation_probability_max[j]) : 0;
         var dRainAmt = (daily.precipitation_sum && typeof daily.precipitation_sum[j] === "number")
@@ -1692,6 +1699,32 @@
       var temp = Math.round(data.current.temperature_2m);
       var maxToday = data.daily && data.daily.temperature_2m_max ? Math.round(data.daily.temperature_2m_max[0]) : "--";
       var minToday = data.daily && data.daily.temperature_2m_min ? Math.round(data.daily.temperature_2m_min[0]) : "--";
+
+      // Compute future low from upcoming hourly temperatures (from current hour through next morning ~9am)
+      if (data.hourly && data.hourly.time && data.hourly.temperature_2m) {
+        var curHKey = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + "T" + pad(now.getHours()) + ":00";
+        var fStart = -1;
+        for (var fi = 0; fi < data.hourly.time.length; fi++) {
+          if (data.hourly.time[fi] >= curHKey) {
+            fStart = fi;
+            break;
+          }
+        }
+        if (fStart !== -1) {
+          var futureMin = 999;
+          // Look ahead up to 18 hours (captures tonight's overnight low without dipping into tomorrow evening)
+          var fEnd = Math.min(fStart + 18, data.hourly.temperature_2m.length);
+          for (var fj = fStart; fj < fEnd; fj++) {
+            var val = data.hourly.temperature_2m[fj];
+            if (typeof val === "number" && val < futureMin) {
+              futureMin = val;
+            }
+          }
+          if (futureMin < 999) {
+            minToday = Math.round(futureMin);
+          }
+        }
+      }
       var desc = getWeatherDescription(code) + (simRainEnabled ? " (Sim)" : "");
       var sunInfo = computeSunTimes(now, data.daily);
 
@@ -1703,7 +1736,6 @@
       document.getElementById("weather-desc").innerHTML = escapeHtml(desc);
       document.getElementById("sun-times").innerHTML = "&#9728; " + escapeHtml(sunInfo.sunriseText) + " &nbsp;&#9790; " + escapeHtml(sunInfo.sunsetText);
 
-      // Hide rain readout when both probability and mm are 0
       var extraEl = document.getElementById("weather-extra");
       var hasCurrentRain = false;
       var extraText = "";
