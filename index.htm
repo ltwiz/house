@@ -1278,9 +1278,9 @@
       var trackX = padL;
       var trackW = W - padL - padR;
       var headerY = 14;
-      var hourLabelY = 28;
-      var trackY = 34;
-      var trackH = 78;
+      var trackY = 24;
+      var trackH = 76;
+      var hourLabelY = trackY + trackH + 12;
 
       var now = new Date();
       var nowH24 = now.getHours();
@@ -1354,21 +1354,28 @@
 
       var dayTag = buildWindowDayTag(hoursList, byHour, nowH24, endMins);
 
+      // Centered header row: [icon] Title • Forecast Summary
       var headerIconInfo = pickBandHeaderSummaryIcon(hoursList, byHour, isNightTheme);
-      if (headerIconInfo.hasRain) {
-        svg += renderMiniRaindropGlyph(trackX + 6, headerY - 4.5, 0.72);
-      } else {
-        svg += renderMiniWeatherGlyph(headerIconInfo.code, headerIconInfo.isDay, trackX + 7, headerY - 4.5, 0.34);
-      }
-
-      svg += '<text x="' + (trackX + 19) + '" y="' + headerY + '" font-size="14" font-weight="700" class="' + (isActive ? "rainbow-shift svg-wave-primary" : "rainbow-dim svg-wave-dim") + '">' +
-        escapeHtml(title) + '</text>';
-
-      var rightStatus = (bandWet.length > 0)
+      var statusSummary = (bandWet.length > 0)
         ? (bandWet[0].shortTime + " • " + bandWet[0].prob + "% (" + bandWet[0].amt.toFixed(1) + "mm) • " + dayTag)
         : ("Dry • " + dayTag);
-      svg += '<text x="' + (trackX + trackW) + '" y="' + headerY + '" text-anchor="end" font-size="12" font-weight="600" class="' + (bandWet.length > 0 ? "rainbow-rain svg-wave-rain" : "rainbow-dim svg-wave-dim") + '">' +
-        escapeHtml(rightStatus) + '</text>';
+      var statusCls = bandWet.length > 0 ? "rainbow-rain svg-wave-rain" : "rainbow-dim svg-wave-dim";
+      var titleCls = isActive ? "rainbow-shift svg-wave-primary" : "rainbow-dim svg-wave-dim";
+
+      var approxTextWidth = (title.length + 3 + statusSummary.length) * 6.8;
+      var centerStartX = Math.max(trackX + 14, (W * 0.5) - (approxTextWidth * 0.5));
+      var iconCenterX = centerStartX - 8;
+
+      if (headerIconInfo.hasRain) {
+        svg += renderMiniRaindropGlyph(iconCenterX, headerY - 4.5, 0.72);
+      } else {
+        svg += renderMiniWeatherGlyph(headerIconInfo.code, headerIconInfo.isDay, iconCenterX, headerY - 4.5, 0.34);
+      }
+
+      svg += '<text x="' + centerStartX.toFixed(1) + '" y="' + headerY + '" font-size="13.5" font-weight="700" class="' + titleCls + '">' +
+        escapeHtml(title) +
+        ' <tspan font-weight="600" font-size="12" class="' + statusCls + '">&bull; ' + escapeHtml(statusSummary) + '</tspan>' +
+        '</text>';
 
       var trackStroke = isActive ? edgeStroke : "rgba(255, 255, 255, 0.16)";
       svg += '<rect x="' + trackX + '" y="' + trackY + '" width="' + trackW + '" height="' + trackH + '" rx="9" fill="rgba(11, 19, 32, 0.62)" stroke="' + trackStroke + '" stroke-width="' + (isActive ? "1.6" : "1.1") + '"/>';
@@ -1398,10 +1405,8 @@
         });
       }
 
-      var fixedGlyphY = trackY + 17;
-      var fixedTempY = trackY + 40;
-      var fixedProbY = trackY + 57;
-      var fixedMmY = trackY + 70;
+      var fixedGlyphY = trackY + 21;
+      var fixedTempY = trackY + 56;
 
       for (var sIdx = 0; sIdx < segments.length; sIdx++) {
         var seg = segments[sIdx];
@@ -1430,6 +1435,7 @@
           svg += '<line x1="' + seg.x0.toFixed(1) + '" y1="' + (trackY + 3) + '" x2="' + seg.x0.toFixed(1) + '" y2="' + (trackY + trackH - 3) + '" stroke="rgba(255, 255, 255, 0.11)" stroke-width="1"/>';
         }
 
+        // Hour boundary labels placed below each bar
         var startLbl = formatExactMinutesLabel(seg.segStart);
         var lblCls = isCurrentSlice ? "rainbow-rain svg-wave-rain" : (isTmrw ? "rainbow-dim svg-wave-dim" : "rainbow-shift svg-wave-primary");
         svg += '<text x="' + seg.x0.toFixed(1) + '" y="' + hourLabelY + '" text-anchor="middle" font-size="11" font-weight="' + (isCurrentSlice ? "700" : "600") + '" class="' + lblCls + '">' + escapeHtml(startLbl) + '</text>';
@@ -1440,24 +1446,28 @@
         }
 
         if (item && seg.w >= 22) {
-          var glyphScale = seg.w < 44 ? 0.34 : 0.40;
+          // Larger condition icon inside each slot, flanked by [prob%] on left and [mm] on right when rain exists
+          var glyphScale = seg.w < 68 ? 0.48 : 0.58;
+          var iconHalfW = 14 * glyphScale * 2;
           svg += renderMiniWeatherGlyph(item.code, item.isDay, xMid, fixedGlyphY, glyphScale);
 
+          if (hasRain) {
+            var probStr = item.prob + "%";
+            var amtStr = item.amt.toFixed(1) + "mm";
+            var rainFontSize = seg.w < 68 ? "10.5" : "11.5";
+            var sideOffset = iconHalfW + 3;
+
+            svg += '<text x="' + (xMid - sideOffset).toFixed(1) + '" y="' + fixedGlyphY + '" text-anchor="end" dominant-baseline="central" font-size="' + rainFontSize + '" font-weight="700" class="rainbow-rain svg-wave-rain">' + escapeHtml(probStr) + '</text>';
+            svg += '<text x="' + (xMid + sideOffset).toFixed(1) + '" y="' + fixedGlyphY + '" text-anchor="start" dominant-baseline="central" font-size="' + rainFontSize + '" font-weight="600" class="rainbow-rain svg-wave-rain">' + escapeHtml(amtStr) + '</text>';
+          }
+
+          // Larger temperature readout below the icon row
           var showTemp = !isSleepBand || (seg.h24 === minSleepHour);
           if (showTemp) {
-            var tmpSize = seg.w < 44 ? "14" : "16.5";
+            var tmpSize = seg.w < 68 ? "20" : "23";
             var tmpCls = (isCurrentSlice || hasRain) ? "rainbow-rain svg-wave-rain" : (isTmrw ? "rainbow-dim svg-wave-dim" : "rainbow-shift svg-wave-primary");
             var tmpStr = isSleepBand ? ("L:" + item.temp + "&deg;") : (item.temp + "&deg;");
             svg += '<text x="' + xMid.toFixed(1) + '" y="' + fixedTempY + '" text-anchor="middle" font-size="' + tmpSize + '" font-weight="700" class="' + tmpCls + '">' + tmpStr + '</text>';
-          }
-
-          if (hasRain) {
-            var rainFontSize = seg.w < 48 ? "9.5" : "10.5";
-            svg += '<text x="' + xMid.toFixed(1) + '" y="' + fixedProbY + '" text-anchor="middle" font-size="' + rainFontSize + '" font-weight="700" class="rainbow-rain svg-wave-rain">' + item.prob + '%</text>';
-            if (item.amt > 0) {
-              var mmStr = seg.w < 48 ? (item.amt.toFixed(1) + "mm") : (item.amt.toFixed(1) + "mm/h");
-              svg += '<text x="' + xMid.toFixed(1) + '" y="' + fixedMmY + '" text-anchor="middle" font-size="' + rainFontSize + '" font-weight="600" class="rainbow-rain svg-wave-rain">' + escapeHtml(mmStr) + '</text>';
-            }
           }
         }
       }
